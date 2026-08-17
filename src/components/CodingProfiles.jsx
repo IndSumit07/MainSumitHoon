@@ -7,8 +7,8 @@ const CodingProfiles = () => {
   const profiles = [
     {
       name: "LeetCode",
-      username: "MainSumitHoon",
-      url: "https://leetcode.com/MainSumitHoon",
+      username: "IndSumit06",
+      url: "https://leetcode.com/IndSumit06",
       icon: "/icons/leetcode.svg",
       color: "hover:bg-[#ffa116]/10 hover:border-[#ffa116]/50",
       textColor: "text-[#ffa116]",
