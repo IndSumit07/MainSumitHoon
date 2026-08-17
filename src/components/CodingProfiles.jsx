@@ -97,7 +97,7 @@ const CodingProfiles = () => {
           className="w-full overflow-hidden flex flex-col gap-4"
         >
           <h3 className="text-xl font-bold text-gray-200">LeetCode Activity</h3>
-          <LeetCodeGraph username="MainSumitHoon" />
+          <LeetCodeGraph username="IndSumit06" />
         </motion.div>
       </main>
     </div>
