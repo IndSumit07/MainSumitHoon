@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/" } 
+    { "source": "/activity/leetcode/IndSumit06", "destination": "https://leetcode-stats.tashif.codes/IndSumit06" },
+    { "source": "/(.*)", "destination": "/" }
   ]
 }

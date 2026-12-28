@@ -14,16 +14,18 @@ const LeetCodeGraph = ({ username }) => {
     const fetchLeetCodeData = async () => {
       try {
         const res = await axios.get(
-          `https://leetcode-stats.tashif.codes/${username}`,
+          `/activity/leetcode/${username}`,
+          { timeout: 10000 },
         );
 
-        if (res.data && res.data.submissionCalendar) {
-          processData(res.data.submissionCalendar);
+        if (!res.data?.submissionCalendar) {
+          setError(true);
+          return;
         }
-      } catch (err) {
-        console.error("Error fetching LeetCode data:", err);
-        setError("Failed to load LeetCode data");
-        processData({});
+        processData(res.data.submissionCalendar);
+        setError(false);
+      } catch {
+        setError(true);
       } finally {
         setLoading(false);
       }
@@ -155,6 +157,10 @@ const LeetCodeGraph = ({ username }) => {
   const handleMouseLeave = () => {
     setHoveredDay(null);
   };
+
+  if (error) {
+    return <a className="underline" href={`https://leetcode.com/u/${username}/`}>View activity on LeetCode</a>;
+  }
 
   if (loading) {
     return (

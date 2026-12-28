@@ -8,7 +8,7 @@ const Github = () => {
       {/* Header */}
       <header className="w-full px-6 md:px-10 h-[75px] border-white/20 border-b flex justify-between items-center bg-black/50 backdrop-blur-sm sticky top-0 z-30">
         <span className="text-2xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-          Github Graph
+          GitHub Contributions
         </span>
       </header>
       <main className="py-8 md:py-12 flex justify-center items-center px-4 md:px-10">

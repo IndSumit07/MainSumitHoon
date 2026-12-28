@@ -1,3 +1,4 @@
+import { leetcode, profile } from "../data/profile";
 import React from "react";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
@@ -7,16 +8,16 @@ const CodingProfiles = () => {
   const profiles = [
     {
       name: "LeetCode",
-      username: "IndSumit06",
-      url: "https://leetcode.com/IndSumit06",
+      username: profile.codingHandle,
+      url: leetcode,
       icon: "/icons/leetcode.svg",
       color: "hover:bg-[#ffa116]/10 hover:border-[#ffa116]/50",
       textColor: "text-[#ffa116]",
     },
     {
       name: "Codeforces",
-      username: "IndSumit06",
-      url: "https://codeforces.com/profile/indsumit06",
+      username: profile.codingHandle,
+      url: "https://codeforces.com/profile/" + profile.codingHandle,
       icon: "/icons/codeforces.svg",
       color: "hover:bg-[#1f8dd6]/10 hover:border-[#1f8dd6]/50",
       textColor: "text-[#1f8dd6]",
@@ -49,6 +50,16 @@ const CodingProfiles = () => {
       </header>
 
       <main className="py-8 md:py-12 px-4 md:px-10 flex flex-col gap-8">
+        <div className="flex flex-wrap gap-x-10 gap-y-4">
+          <div>
+            <p className="text-2xl font-semibold">1,200+ problems solved</p>
+            <p className="text-gray-400">Across LeetCode, Codeforces and GeeksforGeeks</p>
+          </div>
+          <div>
+            <p className="text-2xl font-semibold">LeetCode Knight</p>
+            <p className="text-gray-400">Peak contest rating of 1,951</p>
+          </div>
+        </div>
         {/* Profile Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           {profiles.map((profile, index) => (
@@ -97,7 +108,7 @@ const CodingProfiles = () => {
           className="w-full overflow-hidden flex flex-col gap-4"
         >
           <h3 className="text-xl font-bold text-gray-200">LeetCode Activity</h3>
-          <LeetCodeGraph username="IndSumit06" />
+          <LeetCodeGraph username={profile.codingHandle} />
         </motion.div>
       </main>
     </div>

@@ -3,53 +3,32 @@ import axios from "axios";
 
 const ContributionGraph = ({ username }) => {
   const [months, setMonths] = useState([]);
-  const [total, setTotal] = useState(0);
+  const [total, setTotal] = useState(null);
+  const [failed, setFailed] = useState(false);
   const [hoveredDay, setHoveredDay] = useState(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const [graphScroller, setGraphScroller] = useState(null);
 
   useEffect(() => {
+    const controller = new AbortController();
     const fetchContributions = async () => {
       try {
-        const query = `
-          query {
-            user(login: "${username}") {
-              contributionsCollection {
-                contributionCalendar {
-                  totalContributions
-                  weeks {
-                    contributionDays {
-                      date
-                      contributionCount
-                    }
-                  }
-                }
-              }
-            }
-          }
-        `;
-
-        const res = await axios.post(
-          "https://api.github.com/graphql",
-          { query },
-          {
-            headers: {
-              Authorization: `Bearer ${import.meta.env.VITE_GITHUB_TOKEN}`,
-            },
-          },
+        const { data } = await axios.get(
+          `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
+          { signal: controller.signal, timeout: 10000 },
         );
-
-        const calendar =
-          res.data.data.user.contributionsCollection.contributionCalendar;
-
-        setTotal(calendar.totalContributions);
-        processData(calendar.weeks);
-      } catch (error) {
-        console.error("Error fetching GitHub data:", error);
+        const days = data.contributions.map(({ date, count }) => ({
+          date, contributionCount: count,
+        }));
+        processData(days);
+        setTotal(data.total.lastYear);
+        setFailed(false);
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
       }
     };
-
     fetchContributions();
+    return () => controller.abort();
   }, [username]);
 
   useEffect(() => {
@@ -63,16 +42,13 @@ const ContributionGraph = ({ username }) => {
     requestAnimationFrame(scrollToLatest);
   }, [months, graphScroller]);
 
-  const processData = (weeks) => {
-    // Flatten all days from the GitHub weeks structure
-    const allDays = weeks.flatMap((week) => week.contributionDays);
-
+  const processData = (allDays) => {
     const monthsData = [];
     let currentMonth = null;
     let currentWeek = Array(7).fill(null);
 
     allDays.forEach((dayData) => {
-      const date = new Date(dayData.date);
+      const date = new Date(dayData.date + "T00:00:00");
       const dayIdx = date.getDay();
       const monthIdx = date.getMonth();
       const monthName = date.toLocaleDateString("en-US", { month: "short" });
@@ -136,7 +112,7 @@ const ContributionGraph = ({ username }) => {
   };
 
   const formatDate = (dateString) => {
-    const date = new Date(dateString);
+    const date = new Date(dateString + "T00:00:00");
     return date.toLocaleDateString("en-US", {
       weekday: "short",
       month: "short",
@@ -157,6 +133,11 @@ const ContributionGraph = ({ username }) => {
   const handleMouseLeave = () => {
     setHoveredDay(null);
   };
+
+  if (failed) {
+    return <a className="underline" href={`https://github.com/${username}`}>View contributions on GitHub</a>;
+  }
+  if (total === null) return <p>Loading GitHub activity…</p>;
 
   return (
     <div className="bg-black text-white rounded-xl font-space relative p-4 border border-white/10">

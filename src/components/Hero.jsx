@@ -1,11 +1,10 @@
+import { profile } from "../data/profile";
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Award,
-  FileDown,
   Folder,
-  Layers,
   Search,
   UserRound,
   X,
@@ -16,69 +15,64 @@ import {
   FileText,
 } from "lucide-react";
 
+const roles = ["web apps", "AI tools", "desktop apps"];
+const links = [
+  {
+    title: "Projects",
+    desc: "View my projects",
+    icon: <Folder />,
+    route: "/projects",
+  },
+  {
+    title: "Experience",
+    desc: "View my experience",
+    icon: <Briefcase />,
+    route: "/experience",
+  },
+  {
+    title: "Certificates",
+    desc: "View my certifications",
+    icon: <Award />,
+    route: "/certificates",
+  },
+  {
+    title: "Resume",
+    desc: "Read my résumé",
+    icon: <FileText />,
+    route: "/resume",
+  },
+  {
+    title: "Get In Touch",
+    desc: "Contact me",
+    icon: <UserRound />,
+    route: "/contact",
+  },
+];
+
 const Hero = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
+  const [displayText, setDisplayText] = useState(roles[0]);
   const [loopIndex, setLoopIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(150);
-
   const navigate = useNavigate();
 
-  const roles = ["Developer", "UI/UX Master", "ML Learner", "Data Analyst"];
-
-  // Typing effect
   useEffect(() => {
-    const current = loopIndex % roles.length;
-    const fullText = roles[current];
-
+    const phrase = roles[loopIndex];
+    const complete = displayText === phrase;
     const timer = setTimeout(() => {
-      if (!isDeleting) {
-        setDisplayText(fullText.substring(0, displayText.length + 1));
-        setTypingSpeed(150);
-        if (displayText === fullText) {
-          setTimeout(() => setIsDeleting(true), 1000);
-        }
+      if (isDeleting && !displayText) {
+        setIsDeleting(false);
+        setLoopIndex((loopIndex + 1) % roles.length);
+      } else if (!isDeleting && complete) {
+        setIsDeleting(true);
       } else {
-        setDisplayText(fullText.substring(0, displayText.length - 1));
-        setTypingSpeed(80);
-        if (displayText === "") {
-          setIsDeleting(false);
-          setLoopIndex(loopIndex + 1);
-        }
+        setDisplayText(phrase.slice(0, displayText.length + (isDeleting ? -1 : 1)));
       }
-    }, typingSpeed);
-
+    }, isDeleting ? 65 : complete ? 1800 : 110);
     return () => clearTimeout(timer);
   }, [displayText, isDeleting, loopIndex]);
 
-  const links = [
-    {
-      title: "Projects",
-      desc: "View my projects",
-      icon: <Folder />,
-      route: "/projects",
-    },
-    {
-      title: "Experience",
-      desc: "View my experience",
-      icon: <Briefcase />,
-      route: "/experience",
-    },
-    {
-      title: "Certificates",
-      desc: "View my certifications",
-      icon: <Award />,
-      route: "/certificates",
-    },
-    {
-      title: "Get In Touch",
-      desc: "Contact me",
-      icon: <UserRound />,
-      route: "/contact",
-    },
-  ];
   const handleClick = (url) => {
     if (url && url !== "#") window.open(url, "_blank");
   };
@@ -109,7 +103,7 @@ const Hero = () => {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isSearchOpen, selectedIndex]);
+  }, [isSearchOpen, selectedIndex, navigate]);
 
   return (
     <div className="w-full min-h-screen bg-black flex flex-col border border-white/20 font-space text-white relative overflow-hidden">
@@ -176,7 +170,7 @@ const Hero = () => {
                 <circle cx="4" cy="4" r="2" />
               </svg>
             ),
-            link: "https://www.linkedin.com/in/sumit-kumar-545737378/",
+            link: profile.linkedin,
             label: "LinkedIn",
           },
           {
@@ -197,7 +191,7 @@ const Hero = () => {
                 <path d="M9 18c-4.51 2-5-2-7-2" />
               </svg>
             ),
-            link: "https://github.com/IndSumit07",
+            link: profile.github,
             label: "GitHub",
           },
         ].map((icon) => (
@@ -271,7 +265,7 @@ const Hero = () => {
               </div>
             </div>
             <div
-              onClick={() => handleClick("https://github.com/IndSumit07")}
+              onClick={() => handleClick(profile.github)}
               className="h-[54px] w-[54px] md:flex hidden justify-center items-center border-white/15 rounded-lg border-2 cursor-pointer hover:border-[#b2b2d8] hover:bg-white/5 transition-all duration-300"
             >
               <img
@@ -291,9 +285,9 @@ const Hero = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.2, duration: 0.8 }}
         >
-          <h3 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-tight">
-            Hi I'm Sumit <br /> I am a <br className="md:hidden flex" />{" "}
-            <span className="inline-block border-r-4 border-[#b2b2d8] pr-2 animate-pulse text-[#b2b2d8]">
+          <h3 className="text-[clamp(1.65rem,6.8vw,6rem)] font-bold leading-tight">
+            Hi, I’m Sumit Kumar.<br />I build{" "}
+            <span className="inline-block whitespace-nowrap border-r-4 border-[#b2b2d8] pr-2 animate-pulse text-[#b2b2d8]">
               {displayText}
             </span>
           </h3>
@@ -303,12 +297,10 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.8 }}
-          className="w-full md:w-3/4 lg:w-1/2 pt-6 md:pt-10 text-base sm:text-lg md:text-xl text-gray-400 leading-relaxed"
+          className="max-w-2xl pt-6 md:pt-10 text-base sm:text-lg md:text-xl text-gray-400 leading-relaxed"
         >
-          I build Websites that look and feel good to use.{" "}
-          <br className="hidden md:block" /> Specialized in Full Stack
-          Development and UI & UX Design.
-          <br />I am also a Data Analyst and ML Learner.
+          I’m a full-stack developer and Computer Science student at GLA University.
+          I build with React, Node.js and Electron, from voice interviews with AI to Windows tools that run offline.
         </motion.p>
 
         <motion.div

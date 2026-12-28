@@ -1,3 +1,4 @@
+import { leetcode, profile } from "../data/profile";
 import {
   ArrowLeft,
   Mail,
@@ -6,7 +7,7 @@ import {
   Send,
   Github,
   Linkedin,
-  Twitter,
+  CodeXml,
 } from "lucide-react";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -73,8 +74,8 @@ const GetInTouchPage = () => {
     {
       icon: <Mail size={24} />,
       title: "Email",
-      value: "developer.sumit.personal@gmail.com",
-      link: "mailto:developer.sumit.personal@gmail.com",
+      value: profile.email,
+      link: "mailto:" + profile.email,
     },
     {
       icon: <Phone size={24} />,
@@ -85,7 +86,7 @@ const GetInTouchPage = () => {
     {
       icon: <MapPin size={24} />,
       title: "Location",
-      value: "India",
+      value: profile.location,
       link: null,
     },
   ];
@@ -94,17 +95,17 @@ const GetInTouchPage = () => {
     {
       icon: <Github size={20} />,
       name: "GitHub",
-      url: "https://github.com/IndSumit07",
+      url: profile.github,
     },
     {
       icon: <Linkedin size={20} />,
       name: "LinkedIn",
-      url: "https://www.linkedin.com/in/sumit-kumar-545737378/",
+      url: profile.linkedin,
     },
     {
-      icon: <Twitter size={20} />,
-      name: "Twitter",
-      url: "#",
+      icon: <CodeXml size={20} />,
+      name: "LeetCode",
+      url: leetcode,
     },
   ];
 
@@ -151,7 +152,7 @@ const GetInTouchPage = () => {
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
-              className="space-y-8"
+              className="space-y-8 min-w-0"
             >
               <div>
                 <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
@@ -184,7 +185,7 @@ const GetInTouchPage = () => {
                         </div>
                         <div>
                           <p className="text-sm text-white/50">{item.title}</p>
-                          <p className="text-base md:text-lg font-medium">
+                          <p className="text-base md:text-lg font-medium [overflow-wrap:anywhere]">
                             {item.value}
                           </p>
                         </div>
@@ -194,7 +195,7 @@ const GetInTouchPage = () => {
                         <div className="text-[#b2b2d8]">{item.icon}</div>
                         <div>
                           <p className="text-sm text-white/50">{item.title}</p>
-                          <p className="text-base md:text-lg font-medium">
+                          <p className="text-base md:text-lg font-medium [overflow-wrap:anywhere]">
                             {item.value}
                           </p>
                         </div>

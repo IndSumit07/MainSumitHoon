@@ -1,11 +1,9 @@
-import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, Download, FileDown } from "lucide-react";
+import { ArrowLeft, FileDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const Resume = () => {
   const navigate = useNavigate();
-  const [pdfError, setPdfError] = useState(false);
 
   // Path to your resume in the public folder
   // Note: In Vite/React, files in 'public' are served at the root '/'
@@ -55,7 +53,7 @@ const Resume = () => {
             data={resumeUrl}
             type="application/pdf"
             className="w-full h-full"
-            onError={() => setPdfError(true)}
+            aria-label="Sumit Kumar’s résumé"
           >
             {/* Fallback for browsers that don't support PDF embedding */}
             <div className="w-full h-full flex flex-col items-center justify-center text-center p-8 gap-4">
